@@ -1,39 +1,59 @@
 {
-  "nome": "Unhas da Vitória",
+  "nome": "Vitoria Gislaynne Nail designer ",
   "slogan": "Unhas bem cuidadas, sem pressa e com muito carinho.",
-  "fotoPrincipal": "/src/assets/uploads/exemplo-destaque.jpg",
+  "logo": "/src/assets/uploads/1bae4454-55af-4eb6-80a7-014e762d2537.jpeg",
   "sobreTitulo": "Sobre mim",
-  "sobre": "Texto de exemplo: aqui você conta um pouco da sua história, há quanto tempo trabalha com unhas, o que torna seu atendimento especial e como é o ambiente. Edite este texto no painel.",
+  "sobre": "Vitória Gislaynne \n Vitória,22 anos,é nail designer e especialista em esmaltação em gel e alongamentos. Com criatividade e precisão,transforma unhas em verdadeiras obras de arte,garantindo beleza e durabilidade para cada cliente.",
+  "whatsapp": "(88) 99917-7252",
+  "instagram": "vitoriagislaynne_",
+  "endereco": "Rua beira rio",
   "horarios": [
-    {
-      "dia": "Segunda-feira",
-      "horario": "Fechado"
-    },
-    {
-      "dia": "Terça-feira",
-      "horario": "09:00 às 18:00"
-    },
-    {
-      "dia": "Quarta-feira",
-      "horario": "09:00 às 18:00"
-    },
-    {
-      "dia": "Quinta-feira",
-      "horario": "09:00 às 18:00"
-    },
-    {
-      "dia": "Sexta-feira",
-      "horario": "09:00 às 18:00"
-    },
-    {
-      "dia": "Sábado",
-      "horario": "09:00 às 14:00"
-    },
     {
       "dia": "Domingo",
       "horario": "Fechado"
+    },
+    {
+      "dia": "Segunda-feira",
+      "horario": "17:30"
+    },
+    {
+      "dia": "Terça-feira",
+      "horario": "17:30"
+    },
+    {
+      "dia": "Quarta-feira",
+      "horario": "08:00 a 17:00"
+    },
+    {
+      "dia": "Quinta-feira",
+      "horario": "17:30"
+    },
+    {
+      "dia": "Sexta-feira",
+      "horario": "17:30"
+    },
+    {
+      "dia": "Sábado",
+      "horario": "13:30 a 18:00"
     }
   ],
   "observacaoHorarios": "Atendimento somente com hora marcada.",
-  "whatsapp": "(88) 99917-7252"
+  "agendaAtiva": true,
+  "agendaIntervalo": 150,
+  "agendaDias": 30,
+  "agendaAvisoHoras": 2,
+  "datasBloqueadas": [
+    {
+      "data": "2026-12-24",
+      "motivo": "Véspera de Natal "
+    },
+    {
+      "data": "2026-12-25",
+      "motivo": "Natal "
+    },
+    {
+      "data": "2026-12-31",
+      "motivo": "Véspera de ano novo "
+    }
+  ]
 }
