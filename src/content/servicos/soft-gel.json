@@ -1,0 +1,10 @@
+{
+  "nome": "Soft Gel",
+  "foto": "/src/assets/uploads/img-5889.jpeg",
+  "descricao": "Manutenção 60,00\n\nIdeal para quem tem unha roída,leito pequeno. Resistentes e acabamento natural e elegante.",
+  "preco": 70,
+  "aPartirDe": false,
+  "duracao": "3h",
+  "ordem": 5,
+  "visivel": true
+}
