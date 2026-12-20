@@ -1,10 +1,10 @@
 {
   "nome": "Esmaltação",
+  "foto": "/src/assets/uploads/exemplo-esmaltacao.jpg",
   "descricao": "Mãos ou pés com cutilagem e esmalte comum ou em gel, com acabamento brilhante.",
-  "preco": 35,
+  "preco": 45,
   "aPartirDe": false,
   "duracao": "1h",
-  "foto": "/src/assets/uploads/exemplo-esmaltacao.jpg",
   "ordem": 1,
   "visivel": true
 }
