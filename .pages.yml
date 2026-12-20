@@ -54,13 +54,25 @@ content:
         type: string
       - name: horarios
         label: Horários de atendimento
+        description: |
+          Esses horários também definem os horários oferecidos no agendamento.
+          Escreva como "09:00 às 18:00". Com pausa para almoço: "09:00 às 12:00 e 14:00 às 18:00". Para folga: "Fechado".
         type: object
         list: true
         fields:
           - name: dia
-            label: Dia
-            type: string
+            label: Dia da semana
+            type: select
             required: true
+            options:
+              values:
+                - Segunda-feira
+                - Terça-feira
+                - Quarta-feira
+                - Quinta-feira
+                - Sexta-feira
+                - Sábado
+                - Domingo
           - name: horario
             label: Horário
             description: 'Exemplo: 09:00 às 18:00 (ou "Fechado")'
@@ -69,6 +81,38 @@ content:
       - name: observacaoHorarios
         label: Observação sobre os horários
         type: string
+      - name: agendaAtiva
+        label: Ativar agendamento no site?
+        description: O agendamento só aparece se o WhatsApp estiver preenchido.
+        type: boolean
+        default: true
+      - name: agendaIntervalo
+        label: Intervalo entre horários (minutos)
+        description: "Exemplo: 30 mostra 09:00, 09:30, 10:00..."
+        type: number
+        default: 30
+      - name: agendaDias
+        label: Quantos dias à frente a cliente pode pedir
+        type: number
+        default: 30
+      - name: agendaAvisoHoras
+        label: Antecedência mínima para pedidos de hoje (horas)
+        description: "Exemplo: 2 não mostra horários que começam em menos de 2 horas."
+        type: number
+        default: 2
+      - name: datasBloqueadas
+        label: Datas sem atendimento (feriados, folgas, férias)
+        description: Esses dias não aparecem no agendamento. A mudança leva 1 a 2 minutos para aparecer no site.
+        type: object
+        list: true
+        fields:
+          - name: data
+            label: Data
+            type: date
+            required: true
+          - name: motivo
+            label: Motivo (só para você lembrar)
+            type: string
 
   - name: servicos
     label: Serviços

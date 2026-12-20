@@ -1,0 +1,222 @@
+---
+import type { HorariosPorDia } from '../lib/agenda';
+
+export interface DadosAgenda {
+  whatsapp: string; // só dígitos, com 55
+  nomeSalao: string;
+  horarios: HorariosPorDia;
+  intervalo: number;
+  dias: number;
+  avisoHoras: number;
+  bloqueadas: string[]; // AAAA-MM-DD
+  servicos: { id: string; nome: string; duracao: number }[];
+}
+interface Props { dados: DadosAgenda }
+const { dados } = Astro.props;
+---
+
+<section class="secao secao--suave" id="agendar">
+  <div class="container">
+    <div class="secao__topo">
+      <h2>Agende seu horário</h2>
+      <p>Escolha o serviço, o dia e o horário. O pedido segue pelo WhatsApp e a confirmação é feita por lá.</p>
+    </div>
+
+    <form class="agenda" id="form-agenda" novalidate>
+      <fieldset>
+        <legend>1. Serviço</legend>
+        <select id="ag-servico" aria-label="Serviço">
+          {dados.servicos.map((s) => <option value={s.id}>{s.nome}</option>)}
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Dia</legend>
+        <div class="chips chips--dias" id="ag-dias" role="group" aria-label="Dias disponíveis"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Horário</legend>
+        <div class="chips" id="ag-horas" role="group" aria-label="Horários disponíveis"></div>
+        <p class="nota" id="ag-aviso" aria-live="polite">Escolha um dia para ver os horários.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Seus dados</legend>
+        <label class="campo">Seu nome
+          <input type="text" id="ag-nome" autocomplete="name" required maxlength="80" />
+        </label>
+        <label class="campo">Observação (opcional)
+          <textarea id="ag-obs" rows="2" maxlength="300" placeholder="Ex.: modelo de unha, cor, referência..."></textarea>
+        </label>
+      </fieldset>
+
+      <p class="agenda__resumo" id="ag-resumo" aria-live="polite"></p>
+      <button class="botao" type="submit" id="ag-enviar" disabled>Enviar pedido pelo WhatsApp</button>
+      <p class="nota">Isto é um pedido de horário. O agendamento só vale depois da confirmação pelo WhatsApp.</p>
+      <noscript><p class="nota">Ative o JavaScript para escolher o horário ou chame direto no WhatsApp.</p></noscript>
+    </form>
+
+    <script type="application/json" id="agenda-dados" set:html={JSON.stringify(dados)} />
+  </div>
+</section>
+
+<script>
+  import { gerarHorarios, formatarMinutos } from '../lib/agenda';
+
+  type Dados = {
+    whatsapp: string; nomeSalao: string; horarios: Record<number, [number, number][]>;
+    intervalo: number; dias: number; avisoHoras: number; bloqueadas: string[];
+    servicos: { id: string; nome: string; duracao: number }[];
+  };
+
+  const bruto = document.getElementById('agenda-dados')?.textContent;
+  const form = document.getElementById('form-agenda') as HTMLFormElement | null;
+  if (bruto && form) {
+    const dados: Dados = JSON.parse(bruto);
+    const selServico = document.getElementById('ag-servico') as HTMLSelectElement;
+    const boxDias = document.getElementById('ag-dias')!;
+    const boxHoras = document.getElementById('ag-horas')!;
+    const aviso = document.getElementById('ag-aviso')!;
+    const resumo = document.getElementById('ag-resumo')!;
+    const nome = document.getElementById('ag-nome') as HTMLInputElement;
+    const obs = document.getElementById('ag-obs') as HTMLTextAreaElement;
+    const enviar = document.getElementById('ag-enviar') as HTMLButtonElement;
+
+    let diaEscolhido = '';
+    let horaEscolhida: number | null = null;
+
+    // "Agora" no fuso de São Paulo, independente do aparelho.
+    function agoraSP() {
+      const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      }).formatToParts(new Date());
+      const v = (t: string) => Number(partes.find((p) => p.type === t)!.value);
+      return { y: v('year'), m: v('month'), d: v('day'), minutos: v('hour') * 60 + v('minute') };
+    }
+    const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+    const nomesDia = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+    const curtoDia = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+    function servicoAtual() {
+      return dados.servicos.find((s) => s.id === selServico.value) ?? dados.servicos[0];
+    }
+
+    function horariosDoDia(dataIso: string): number[] {
+      const agora = agoraSP();
+      const [y, m, d] = dataIso.split('-').map(Number);
+      const diaSemana = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      const faixas = dados.horarios[diaSemana];
+      if (!faixas || dados.bloqueadas.includes(dataIso)) return [];
+      const hoje = `${agora.y}-${String(agora.m).padStart(2, '0')}-${String(agora.d).padStart(2, '0')}`;
+      const minimo = dataIso === hoje ? agora.minutos + dados.avisoHoras * 60 : 0;
+      return gerarHorarios(faixas, servicoAtual().duracao, dados.intervalo, minimo);
+    }
+
+    function criarChip(texto: string, extra: string, aoClicar: () => void, marcado: boolean) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('aria-pressed', String(marcado));
+      b.innerHTML = extra ? `<small>${extra}</small>${texto}` : texto;
+      b.addEventListener('click', aoClicar);
+      return b;
+    }
+
+    function desenharDias() {
+      boxDias.replaceChildren();
+      const agora = agoraSP();
+      const base = Date.UTC(agora.y, agora.m - 1, agora.d);
+      let achou = false;
+      for (let i = 0; i <= dados.dias; i++) {
+        const dataIso = iso(base + i * 86400000);
+        if (horariosDoDia(dataIso).length === 0) continue;
+        achou = true;
+        const [y, m, d] = dataIso.split('-').map(Number);
+        const rotulo = curtoDia[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+        boxDias.append(
+          criarChip(`${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`, rotulo, () => {
+            diaEscolhido = dataIso;
+            horaEscolhida = null;
+            desenharDias();
+            desenharHoras();
+            atualizarResumo();
+          }, dataIso === diaEscolhido),
+        );
+      }
+      if (!achou) boxDias.textContent = 'Sem horários disponíveis no momento. Chame no WhatsApp.';
+      if (diaEscolhido && horariosDoDia(diaEscolhido).length === 0) {
+        diaEscolhido = '';
+        horaEscolhida = null;
+      }
+    }
+
+    function desenharHoras() {
+      boxHoras.replaceChildren();
+      if (!diaEscolhido) { aviso.textContent = 'Escolha um dia para ver os horários.'; return; }
+      const horas = horariosDoDia(diaEscolhido);
+      aviso.textContent = horas.length ? '' : 'Sem horários neste dia para este serviço.';
+      for (const h of horas) {
+        boxHoras.append(criarChip(formatarMinutos(h), '', () => {
+          horaEscolhida = h;
+          desenharHoras();
+          atualizarResumo();
+        }, h === horaEscolhida));
+      }
+    }
+
+    function dataLonga(dataIso: string) {
+      const [y, m, d] = dataIso.split('-').map(Number);
+      const dia = nomesDia[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+      return `${dia}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+    }
+
+    function atualizarResumo() {
+      const pronto = Boolean(diaEscolhido && horaEscolhida !== null && nome.value.trim());
+      enviar.disabled = !pronto;
+      resumo.textContent = diaEscolhido && horaEscolhida !== null
+        ? `${servicoAtual().nome} — ${dataLonga(diaEscolhido)} às ${formatarMinutos(horaEscolhida)}`
+        : '';
+    }
+
+    selServico.addEventListener('change', () => {
+      horaEscolhida = null;
+      desenharDias();
+      desenharHoras();
+      atualizarResumo();
+    });
+    nome.addEventListener('input', atualizarResumo);
+
+    // Botões "Agendar" dos cartões de serviço pré-selecionam o serviço.
+    document.querySelectorAll<HTMLElement>('[data-agendar]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.agendar;
+        if (id && dados.servicos.some((s) => s.id === id)) {
+          selServico.value = id;
+          selServico.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!diaEscolhido || horaEscolhida === null || !nome.value.trim()) return;
+      const linhas = [
+        'Olá! Gostaria de agendar:',
+        `• Serviço: ${servicoAtual().nome}`,
+        `• Dia: ${dataLonga(diaEscolhido)}`,
+        `• Horário: ${formatarMinutos(horaEscolhida)}`,
+        `• Nome: ${nome.value.trim()}`,
+      ];
+      if (obs.value.trim()) linhas.push(`• Observação: ${obs.value.trim()}`);
+      linhas.push('', 'Pode confirmar, por favor?');
+      const url = `https://wa.me/${dados.whatsapp}?text=${encodeURIComponent(linhas.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    desenharDias();
+    desenharHoras();
+    atualizarResumo();
+  }
+</script>

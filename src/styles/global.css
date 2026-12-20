@@ -132,3 +132,18 @@ dialog.lightbox p { color: #fff; text-align: center; margin-top: 0.7rem; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Agendamento */
+.agenda { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.6rem; box-shadow: var(--sombra); display: grid; gap: 1.4rem; }
+.agenda fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.agenda legend { font-weight: 700; margin-bottom: 0.6rem; font-family: var(--fonte-titulo); font-size: 1.1rem; }
+.agenda select, .agenda input, .agenda textarea { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--cor-borda); border-radius: 12px; font: inherit; background: #fff; color: inherit; }
+.campo { display: grid; gap: 0.35rem; font-size: 0.92rem; color: var(--cor-texto-suave); margin-bottom: 0.8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { border: 1px solid var(--cor-borda); background: #fff; border-radius: 12px; padding: 0.55rem 0.8rem; font: inherit; cursor: pointer; text-align: center; min-width: 4.2rem; transition: background 0.15s, border-color 0.15s; }
+.chip small { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--cor-texto-suave); letter-spacing: 0.04em; }
+.chip:hover { border-color: var(--cor-principal); }
+.chip[aria-pressed='true'] { background: var(--cor-principal); border-color: var(--cor-principal); color: #fff; }
+.chip[aria-pressed='true'] small { color: #fff; }
+.agenda__resumo { font-weight: 600; color: var(--cor-principal-escura); min-height: 1.4em; }
+.agenda .botao:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }

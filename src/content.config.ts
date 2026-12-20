@@ -23,6 +23,14 @@ const site = defineCollection({
     horarios: z
       .array(z.object({ dia: z.string(), horario: z.string() }))
       .default([]),
+    // Pedido de agendamento (enviado pelo WhatsApp)
+    agendaAtiva: z.boolean().default(true),
+    agendaIntervalo: z.coerce.number().min(10).max(240).default(30),
+    agendaDias: z.coerce.number().min(1).max(120).default(30),
+    agendaAvisoHoras: z.coerce.number().min(0).max(72).default(2),
+    datasBloqueadas: z
+      .array(z.object({ data: z.string(), motivo: z.string().optional() }))
+      .default([]),
   }),
 });
 
