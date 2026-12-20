@@ -9,7 +9,7 @@ Site estático feito com **Astro**, publicado na **Vercel**, com conteúdo guard
 3. Editar **Informações do site**, **Serviços**, **Galeria** ou **Depoimentos** e clicar em **Salvar**.
 4. Em cerca de 1 a 2 minutos a Vercel publica a mudança automaticamente.
 
-Dicas: use fotos quadradas ou na horizontal, de até ~3 MB. Para esconder um serviço sem apagar, desmarque **Mostrar no site?**.
+Dicas: use fotos em JPG de até 5 MB (o painel recusa arquivos maiores). Fotos recebidas pelo WhatsApp já vêm leves. Para esconder um serviço sem apagar, desmarque **Mostrar no site?**.
 
 ## Colocar no ar (uma vez só)
 

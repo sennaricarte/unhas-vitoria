@@ -4,8 +4,10 @@
 media:
   input: src/assets/uploads
   output: /src/assets/uploads
-  categories: [image]
   extensions: [jpg, jpeg, png, webp]
+  # Limite por foto (evita deixar o repositório pesado). Nomes sem acento/espaço.
+  maxsize: 5MB
+  rename: safe
 
 content:
   - name: site
@@ -23,10 +25,11 @@ content:
         type: string
       - name: logo
         label: Logo
-        description: Se não enviar logo, o site mostra o nome em texto.
+        description: "Se não enviar logo, o site mostra o nome em texto. Dica: use JPG de até 5 MB. Fotos recebidas pelo WhatsApp já vêm leves."
         type: image
       - name: fotoPrincipal
         label: Foto principal (início do site)
+        description: "Dica: use JPG de até 5 MB. Fotos recebidas pelo WhatsApp já vêm leves."
         type: image
       - name: sobreTitulo
         label: Título da seção "Sobre"
@@ -86,6 +89,7 @@ content:
         required: true
       - name: foto
         label: Foto do serviço
+        description: "Dica: use JPG de até 5 MB. Fotos recebidas pelo WhatsApp já vêm leves."
         type: image
       - name: descricao
         label: Descrição
@@ -132,6 +136,7 @@ content:
         required: true
       - name: foto
         label: Foto
+        description: "Dica: use JPG de até 5 MB. Fotos recebidas pelo WhatsApp já vêm leves."
         type: image
         required: true
       - name: ordem
