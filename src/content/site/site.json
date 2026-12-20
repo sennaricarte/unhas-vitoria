@@ -1,22 +1,39 @@
 {
   "nome": "Unhas da Vitória",
   "slogan": "Unhas bem cuidadas, sem pressa e com muito carinho.",
-  "logo": "",
+  "logo": "/src/assets/uploads/Retrato profissional de mulher sorridente.png",
   "fotoPrincipal": "/src/assets/uploads/exemplo-destaque.jpg",
   "sobreTitulo": "Sobre mim",
   "sobre": "Texto de exemplo: aqui você conta um pouco da sua história, há quanto tempo trabalha com unhas, o que torna seu atendimento especial e como é o ambiente. Edite este texto no painel.",
-  "whatsapp": "",
-  "instagram": "",
-  "endereco": "",
-  "linkMapa": "",
-  "observacaoHorarios": "Atendimento somente com hora marcada.",
   "horarios": [
-    { "dia": "Segunda-feira", "horario": "Fechado" },
-    { "dia": "Terça-feira", "horario": "09:00 às 18:00" },
-    { "dia": "Quarta-feira", "horario": "09:00 às 18:00" },
-    { "dia": "Quinta-feira", "horario": "09:00 às 18:00" },
-    { "dia": "Sexta-feira", "horario": "09:00 às 18:00" },
-    { "dia": "Sábado", "horario": "09:00 às 14:00" },
-    { "dia": "Domingo", "horario": "Fechado" }
-  ]
+    {
+      "dia": "Segunda-feira",
+      "horario": "Fechado"
+    },
+    {
+      "dia": "Terça-feira",
+      "horario": "09:00 às 18:00"
+    },
+    {
+      "dia": "Quarta-feira",
+      "horario": "09:00 às 18:00"
+    },
+    {
+      "dia": "Quinta-feira",
+      "horario": "09:00 às 18:00"
+    },
+    {
+      "dia": "Sexta-feira",
+      "horario": "09:00 às 18:00"
+    },
+    {
+      "dia": "Sábado",
+      "horario": "09:00 às 14:00"
+    },
+    {
+      "dia": "Domingo",
+      "horario": "Fechado"
+    }
+  ],
+  "observacaoHorarios": "Atendimento somente com hora marcada."
 }
