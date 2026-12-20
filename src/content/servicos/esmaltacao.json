@@ -1,10 +1,10 @@
 {
   "nome": "Esmaltação",
-  "foto": "/src/assets/uploads/exemplo-esmaltacao.jpg",
-  "descricao": "Mãos ou pés com cutilagem e esmalte comum ou em gel, com acabamento brilhante.",
+  "foto": "/src/assets/uploads/img-6521.jpeg",
+  "descricao": "Esmaltação em gel/blindagem \n\nBlindagem é uma técnica que aplica uma camada protetora sobra a unha natural para aumentar a sua resistência, evitar quebras, descamações e fazer o esmalte durar mais tempo.",
   "preco": 45,
   "aPartirDe": false,
-  "duracao": "1h",
+  "duracao": "1:30 h",
   "ordem": 1,
   "visivel": true
 }
