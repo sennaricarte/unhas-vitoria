@@ -1,0 +1,10 @@
+{
+  "nome": "Spa dos pés",
+  "descricao": "Esfoliação, hidratação e massagem relaxante, finalizando com esmaltação.",
+  "preco": 90,
+  "aPartirDe": false,
+  "duracao": "1h30",
+  "foto": "/src/assets/uploads/exemplo-spa.jpg",
+  "ordem": 4,
+  "visivel": true
+}

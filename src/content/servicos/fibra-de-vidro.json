@@ -1,0 +1,10 @@
+{
+  "nome": "Fibra de vidro",
+  "descricao": "Leveza e durabilidade para quem quer unhas longas sem abrir mão do conforto.",
+  "preco": 140,
+  "aPartirDe": true,
+  "duracao": "2h",
+  "foto": "/src/assets/uploads/exemplo-fibra.jpg",
+  "ordem": 3,
+  "visivel": true
+}

@@ -1,0 +1,178 @@
+# Configuração do Pages CMS (https://pagescms.org)
+# Painel em português para a manicure editar o site sem mexer em código.
+
+media:
+  input: src/assets/uploads
+  output: /src/assets/uploads
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: site
+    label: Informações do site
+    type: file
+    path: src/content/site/site.json
+    format: json
+    fields:
+      - name: nome
+        label: Nome do salão / da manicure
+        type: string
+        required: true
+      - name: slogan
+        label: Frase de destaque (aparece no início do site)
+        type: string
+      - name: logo
+        label: Logo
+        description: Se não enviar logo, o site mostra o nome em texto.
+        type: image
+      - name: fotoPrincipal
+        label: Foto principal (início do site)
+        type: image
+      - name: sobreTitulo
+        label: Título da seção "Sobre"
+        type: string
+        default: Sobre mim
+      - name: sobre
+        label: Texto sobre você
+        type: text
+      - name: whatsapp
+        label: WhatsApp (com DDD)
+        description: "Exemplo: (11) 91234-5678. Os botões de agendar usam este número."
+        type: string
+      - name: instagram
+        label: Instagram
+        description: "Exemplo: @unhasdavitoria"
+        type: string
+      - name: endereco
+        label: Endereço
+        type: string
+      - name: linkMapa
+        label: Link do Google Maps
+        type: string
+      - name: horarios
+        label: Horários de atendimento
+        type: object
+        list: true
+        fields:
+          - name: dia
+            label: Dia
+            type: string
+            required: true
+          - name: horario
+            label: Horário
+            description: 'Exemplo: 09:00 às 18:00 (ou "Fechado")'
+            type: string
+            required: true
+      - name: observacaoHorarios
+        label: Observação sobre os horários
+        type: string
+
+  - name: servicos
+    label: Serviços
+    type: collection
+    path: src/content/servicos
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: nome
+      fields: [nome, preco, ordem, visivel]
+      sort: [ordem]
+      default:
+        sort: ordem
+    fields:
+      - name: nome
+        label: Nome do serviço
+        type: string
+        required: true
+      - name: foto
+        label: Foto do serviço
+        type: image
+      - name: descricao
+        label: Descrição
+        type: text
+      - name: preco
+        label: Preço (R$)
+        description: "Só o número, ex.: 35 ou 35.5. Deixe vazio para mostrar “Sob consulta”."
+        type: number
+      - name: aPartirDe
+        label: Mostrar "a partir de" antes do preço?
+        type: boolean
+        default: false
+      - name: duracao
+        label: Duração (opcional)
+        description: "Exemplo: 1h30"
+        type: string
+      - name: ordem
+        label: Posição na lista
+        description: Menor número aparece primeiro (1, 2, 3...).
+        type: number
+        default: 100
+      - name: visivel
+        label: Mostrar no site?
+        type: boolean
+        default: true
+
+  - name: galeria
+    label: Galeria de trabalhos
+    type: collection
+    path: src/content/galeria
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: titulo
+      fields: [titulo, ordem, visivel]
+      sort: [ordem]
+      default:
+        sort: ordem
+    fields:
+      - name: titulo
+        label: Nome do trabalho
+        description: "Exemplo: Francesinha com glitter"
+        type: string
+        required: true
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+      - name: ordem
+        label: Posição na galeria
+        type: number
+        default: 100
+      - name: visivel
+        label: Mostrar no site?
+        type: boolean
+        default: true
+
+  - name: depoimentos
+    label: Depoimentos
+    type: collection
+    path: src/content/depoimentos
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: nome
+      fields: [nome, nota, ordem, visivel]
+      sort: [ordem]
+      default:
+        sort: ordem
+    fields:
+      - name: nome
+        label: Nome da cliente
+        type: string
+        required: true
+      - name: texto
+        label: Depoimento
+        type: text
+        required: true
+      - name: nota
+        label: Nota (1 a 5)
+        type: number
+        default: 5
+      - name: ordem
+        label: Posição na lista
+        type: number
+        default: 100
+      - name: visivel
+        label: Mostrar no site?
+        type: boolean
+        default: true

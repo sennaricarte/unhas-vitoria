@@ -1,0 +1,10 @@
+{
+  "nome": "Alongamento em gel",
+  "descricao": "Alongamento resistente e natural, no formato que você preferir.",
+  "preco": 150,
+  "aPartirDe": true,
+  "duracao": "2h30",
+  "foto": "/src/assets/uploads/exemplo-gel.jpg",
+  "ordem": 2,
+  "visivel": true
+}

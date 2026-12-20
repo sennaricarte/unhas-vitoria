@@ -1,0 +1,22 @@
+{
+  "name": "unhas-vitoria",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site de vitrine da manicure, editável via Pages CMS (sem banco de dados).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sennaricarte/unhas-vitoria.git"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.2",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,234 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { resolverImagem } from '../lib/images';
+import { formatarPreco, linkWhatsapp, linkInstagram, limparTelefone } from '../lib/utils';
+
+const entradaSite = await getEntry('site', 'site');
+if (!entradaSite) throw new Error('Arquivo src/content/site/site.json não encontrado.');
+const site = entradaSite.data;
+
+const porOrdem = <T extends { data: { ordem: number } }>(a: T, b: T) => a.data.ordem - b.data.ordem;
+const servicos = (await getCollection('servicos', ({ data }) => data.visivel)).sort(porOrdem);
+const galeria = (await getCollection('galeria', ({ data }) => data.visivel)).sort(porOrdem);
+const depoimentos = (await getCollection('depoimentos', ({ data }) => data.visivel)).sort(porOrdem);
+
+const logo = resolverImagem(site.logo);
+const fotoPrincipal = resolverImagem(site.fotoPrincipal);
+const temWhats = Boolean(limparTelefone(site.whatsapp));
+const whatsGeral = linkWhatsapp(site.whatsapp, 'Olá! Gostaria de agendar um horário.');
+const instagram = linkInstagram(site.instagram);
+
+const descricao = site.slogan || `Manicure e nail designer. Conheça os serviços e agende seu horário.`;
+const titulo = `${site.nome} | Manicure e Nail Designer`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: site.nome,
+  description: descricao,
+  ...(site.endereco ? { address: site.endereco } : {}),
+  ...(temWhats ? { telephone: `+${limparTelefone(site.whatsapp)}` } : {}),
+  ...(instagram ? { sameAs: [instagram] } : {}),
+};
+---
+
+<Base titulo={titulo} descricao={descricao} jsonLd={jsonLd}>
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a class="marca" href="#topo" aria-label={site.nome}>
+        {logo ? <Image src={logo} alt={`Logo ${site.nome}`} height={88} loading="eager" /> : null}
+        {!logo && <span>{site.nome}</span>}
+      </a>
+      <nav class="menu" aria-label="Principal">
+        {servicos.length > 0 && <a href="#servicos">Serviços</a>}
+        {galeria.length > 0 && <a href="#galeria">Galeria</a>}
+        {depoimentos.length > 0 && <a href="#depoimentos">Depoimentos</a>}
+        <a href="#contato">Horários</a>
+      </nav>
+      <a class="botao botao--pequeno" href={whatsGeral} target={temWhats ? '_blank' : undefined} rel="noopener">Agendar</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero__grade">
+        <div>
+          <span class="hero__selo">Manicure &amp; Nail Designer</span>
+          <h1>{site.nome}</h1>
+          {site.slogan && <p>{site.slogan}</p>}
+          <div class="hero__acoes">
+            <a class="botao" href={whatsGeral} target={temWhats ? '_blank' : undefined} rel="noopener">Agendar pelo WhatsApp</a>
+            {servicos.length > 0 && <a class="botao botao--contorno" href="#servicos">Ver serviços</a>}
+          </div>
+        </div>
+        {fotoPrincipal && (
+          <div class="hero__foto">
+            <Image src={fotoPrincipal} alt={`Trabalho de ${site.nome}`} widths={[480, 720, 960]} sizes="(min-width: 860px) 40vw, 90vw" loading="eager" />
+          </div>
+        )}
+      </div>
+    </section>
+
+    {servicos.length > 0 && (
+      <section class="secao" id="servicos">
+        <div class="container">
+          <div class="secao__topo">
+            <h2>Serviços</h2>
+            <p>Escolha o seu e chame no WhatsApp para reservar o horário.</p>
+          </div>
+          <div class="servicos">
+            {servicos.map((s) => {
+              const foto = resolverImagem(s.data.foto);
+              return (
+                <article class="cartao">
+                  {foto && (
+                    <div class="cartao__foto">
+                      <Image src={foto} alt={s.data.nome} widths={[360, 540, 720]} sizes="(min-width: 640px) 300px, 90vw" />
+                    </div>
+                  )}
+                  <div class="cartao__corpo">
+                    <h3>{s.data.nome}</h3>
+                    {s.data.descricao && <p>{s.data.descricao}</p>}
+                    <div class="cartao__rodape">
+                      <div>
+                        <div class="preco">{formatarPreco(s.data.preco, s.data.aPartirDe)}</div>
+                        {s.data.duracao && <div class="duracao">Duração: {s.data.duracao}</div>}
+                      </div>
+                      <a
+                        class="botao botao--contorno botao--pequeno"
+                        href={linkWhatsapp(site.whatsapp, `Olá! Gostaria de agendar: ${s.data.nome}.`)}
+                        target={temWhats ? '_blank' : undefined}
+                        rel="noopener"
+                      >Agendar</a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {galeria.length > 0 && (
+      <section class="secao secao--suave" id="galeria">
+        <div class="container">
+          <div class="secao__topo">
+            <h2>Galeria de trabalhos</h2>
+            <p>Alguns dos trabalhos feitos aqui. Toque para ampliar.</p>
+          </div>
+          <div class="galeria">
+            {galeria.map((g) => {
+              const foto = resolverImagem(g.data.foto);
+              return foto ? (
+                <button type="button" data-lightbox data-legenda={g.data.titulo} aria-label={`Ampliar: ${g.data.titulo}`}>
+                  <Image src={foto} alt={g.data.titulo} widths={[300, 500]} sizes="(min-width: 640px) 33vw, 50vw" />
+                </button>
+              ) : null;
+            })}
+          </div>
+        </div>
+      </section>
+      <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+        <button type="button" class="lightbox__fechar" aria-label="Fechar">✕</button>
+        <img alt="" id="lightbox-img" />
+        <p id="lightbox-legenda"></p>
+      </dialog>
+    )}
+
+    {site.sobre && (
+      <section class="secao">
+        <div class="container sobre">
+          <div>
+            <h2>{site.sobreTitulo}</h2>
+            <p>{site.sobre}</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {depoimentos.length > 0 && (
+      <section class="secao secao--suave" id="depoimentos">
+        <div class="container">
+          <div class="secao__topo">
+            <h2>O que as clientes dizem</h2>
+          </div>
+          <div class="depoimentos">
+            {depoimentos.map((d) => (
+              <figure class="depoimento" style="margin:0">
+                <div class="estrelas" role="img" aria-label={`Nota ${d.data.nota} de 5`}>
+                  {'★'.repeat(Math.round(d.data.nota))}{'☆'.repeat(5 - Math.round(d.data.nota))}
+                </div>
+                <blockquote style="margin:0"><p>{d.data.texto}</p></blockquote>
+                <figcaption><footer>{d.data.nome}</footer></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="secao" id="contato">
+      <div class="container">
+        <div class="secao__topo">
+          <h2>Horários e contato</h2>
+        </div>
+        <div class="contato">
+          {site.horarios.length > 0 && (
+            <div class="contato__caixa">
+              <h3>Horário de atendimento</h3>
+              <ul class="horarios">
+                {site.horarios.map((h) => (
+                  <li><span>{h.dia}</span><strong>{h.horario}</strong></li>
+                ))}
+              </ul>
+              {site.observacaoHorarios && <p class="nota">{site.observacaoHorarios}</p>}
+            </div>
+          )}
+          <div class="contato__caixa">
+            <h3>Fale comigo</h3>
+            <div class="contato__lista">
+              {site.endereco && <p><strong>Endereço:</strong> {site.endereco}</p>}
+              {temWhats && <p><strong>WhatsApp:</strong> {site.whatsapp}</p>}
+              {site.instagram && <p><strong>Instagram:</strong> {site.instagram.startsWith('http') ? site.instagram : `@${site.instagram.replace(/^@/, '')}`}</p>}
+              {!site.endereco && !temWhats && !site.instagram && <p>Em breve, as informações de contato estarão aqui.</p>}
+            </div>
+            <div class="contato__acoes">
+              {temWhats && <a class="botao" href={whatsGeral} target="_blank" rel="noopener">Chamar no WhatsApp</a>}
+              {instagram && <a class="botao botao--contorno" href={instagram} target="_blank" rel="noopener">Instagram</a>}
+              {site.linkMapa && <a class="botao botao--contorno" href={site.linkMapa} target="_blank" rel="noopener">Ver no mapa</a>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">© {new Date().getFullYear()} {site.nome}. Todos os direitos reservados.</div>
+  </footer>
+
+  {temWhats && <a class="whats-flutuante" href={whatsGeral} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>}
+
+  <script>
+    const dialogo = document.getElementById('lightbox') as HTMLDialogElement | null;
+    const imgGrande = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const legenda = document.getElementById('lightbox-legenda');
+    if (dialogo && imgGrande && legenda) {
+      document.querySelectorAll<HTMLButtonElement>('[data-lightbox]').forEach((botao) => {
+        botao.addEventListener('click', () => {
+          const miniatura = botao.querySelector('img');
+          if (!miniatura) return;
+          imgGrande.src = miniatura.currentSrc || miniatura.src;
+          imgGrande.alt = miniatura.alt;
+          legenda.textContent = botao.dataset.legenda ?? '';
+          dialogo.showModal();
+        });
+      });
+      dialogo.querySelector('.lightbox__fechar')?.addEventListener('click', () => dialogo.close());
+      dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+    }
+  </script>
+</Base>
