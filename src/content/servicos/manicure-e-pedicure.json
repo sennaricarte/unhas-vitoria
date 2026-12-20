@@ -1,0 +1,10 @@
+{
+  "nome": "Manicure e pedicure ",
+  "foto": "/src/assets/uploads/img-7069.jpeg",
+  "descricao": "Manicure tradicional 25,00\nPedicure tradicional 25,00 \nMão e pé 45,00",
+  "preco": 25,
+  "aPartirDe": false,
+  "duracao": "1h30",
+  "ordem": 6,
+  "visivel": true
+}
