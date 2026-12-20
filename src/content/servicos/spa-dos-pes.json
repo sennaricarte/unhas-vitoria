@@ -1,10 +1,10 @@
 {
   "nome": "Spa dos pés",
-  "descricao": "Esfoliação, hidratação e massagem relaxante, finalizando com esmaltação.",
-  "preco": 90,
+  "foto": "/src/assets/uploads/img-6980.jpeg",
+  "descricao": "Plásticas dos pés-35,00\n\nE um tratamento estético que remove calosidades,rachaduras e células mortas sem o uso de lâminas,incluindo esfoliação,hidratação e massagem. Pés macios e renovados. \nCom esmaltação em gel-70,00\nCom esmaltação tradicional-50,00",
+  "preco": 35,
   "aPartirDe": false,
-  "duracao": "1h30",
-  "foto": "/src/assets/uploads/exemplo-spa.jpg",
+  "duracao": "2h30",
   "ordem": 4,
   "visivel": true
 }
