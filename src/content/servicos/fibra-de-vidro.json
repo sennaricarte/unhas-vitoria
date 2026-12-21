@@ -3,7 +3,7 @@
   "foto": "/src/assets/uploads/img-7343.jpeg",
   "descricao": " Manutenção 50,00\n\nPerfeito para fortalecer as unhas naturais. Camada de gel que cria proteção, melhora a resistência e ajuda no crescimento, mantendo um acabamento brilhante e alinhado.",
   "preco": 60,
-  "aPartirDe": true,
+  "aPartirDe": false,
   "duracao": "3h",
   "ordem": 3,
   "visivel": true
