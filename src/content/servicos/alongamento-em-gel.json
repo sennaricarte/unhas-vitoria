@@ -3,7 +3,7 @@
   "foto": "/src/assets/uploads/img-5624.jpeg",
   "descricao": "Manutenção 60,00\n\nTécnica ideal para quem quer unhas mais longas e resistentes, com acabamento natural e elegante.",
   "preco": 80,
-  "aPartirDe": true,
+  "aPartirDe": false,
   "duracao": "3h30",
   "ordem": 2,
   "visivel": true
